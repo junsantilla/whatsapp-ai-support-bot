@@ -1,0 +1,327 @@
+export type FaqId =
+  | "services"
+  | "pricing"
+  | "getting-started"
+  | "talent"
+  | "flexibility"
+  | "careers";
+
+export interface KnowledgeEntry {
+  id: FaqId;
+  /** Label used for quick-reply chips and the topic list. */
+  label: string;
+  /** Strong multi-word phrases (match on word boundaries, +3 points). */
+  phrases: string[];
+  /** Single keywords (prefix match for words >= 4 chars, +1.2 points). */
+  keywords: string[];
+  /** Plain-text answer rendered in the chat bubble. */
+  answer: string;
+  /** Suggested next questions shown as chips under the answer. */
+  followUps: string[];
+}
+
+export const HUMAN_CHIP = "Talk to a human";
+export const PRIMARY_CHIPS = [
+  "What services do you offer?",
+  "How much does it cost?",
+  "How do I get started?",
+  HUMAN_CHIP,
+];
+
+export const FALLBACK_CHIPS = [
+  HUMAN_CHIP,
+  "What services do you offer?",
+  "How much does it cost?",
+];
+
+export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
+  {
+    id: "services",
+    label: "What services do you offer?",
+    phrases: [
+      "what services",
+      "services do you offer",
+      "what do you offer",
+      "what can you do",
+      "what do you provide",
+      "ai ready talent",
+      "ai-ready talent",
+      "project based",
+      "virtual assistant",
+      "virtual assistants",
+      "project management",
+      "social media",
+      "graphic design",
+      "sales support",
+      "administrative support",
+    ],
+    keywords: [
+      "services",
+      "service",
+      "provide",
+      "outsourcing",
+      "assistant",
+      "assistants",
+      "bookkeeping",
+      "bookkeeper",
+      "marketing",
+      "administrative",
+      "admin",
+      "roles",
+    ],
+    answer:
+      "Talent Bridging connects you with vetted remote professionals across nine service areas:\n\n• Virtual Assistants & Administrative Support\n• Bookkeeping\n• Sales Support\n• Project Management\n• Digital Marketing\n• Social Media Management\n• Graphic Design\n• Project-Based Services\n• AI-Ready Talent\n\nWhich one would you like to explore?",
+    followUps: [
+      "How much does it cost?",
+      "How do I get started?",
+      HUMAN_CHIP,
+    ],
+  },
+  {
+    id: "pricing",
+    label: "How much does it cost?",
+    phrases: [
+      "how much",
+      "how much does it cost",
+      "what is the price",
+      "what does it cost",
+      "pricing structure",
+      "starting price",
+      "hourly rate",
+      "per hour",
+    ],
+    keywords: [
+      "price",
+      "pricing",
+      "cost",
+      "costs",
+      "rate",
+      "rates",
+      "fee",
+      "fees",
+      "hourly",
+      "budget",
+      "quote",
+      "charge",
+      "package",
+      "packages",
+      "plan",
+      "plans",
+      "dollar",
+      "dollars",
+      "$",
+      "addon",
+      "addons",
+      "add-on",
+      "add-ons",
+      "management",
+      "included",
+    ],
+    answer:
+      "Virtual assistants start at $7.99/hour, with flexible packages to fit your needs.\n\nOptional add-ons:\n• Smooth English accent — +$1.00/hr\n• Specialized software expertise — +$1.50/hr\n• Specialized industry knowledge — +$2.00/hr\n• Complete management — +$3.00/hr\n\nProject-based work is quoted individually based on scope. Want a tailored quote?",
+    followUps: [
+      "How do I get started?",
+      "What services do you offer?",
+      HUMAN_CHIP,
+    ],
+  },
+  {
+    id: "getting-started",
+    label: "How do I get started?",
+    phrases: [
+      "get started",
+      "getting started",
+      "how do i start",
+      "how do i begin",
+      "book a call",
+      "book a consultation",
+      "schedule a call",
+      "schedule a consultation",
+      "next step",
+      "next steps",
+      "sign up",
+      "free consultation",
+      "15 minute",
+      "15-minute",
+    ],
+    keywords: [
+      "start",
+      "started",
+      "begin",
+      "book",
+      "booking",
+      "consultation",
+      "schedule",
+      "scheduler",
+      "call",
+      "demo",
+      "meeting",
+      "appointment",
+      "onboarding",
+      "hire",
+      "hiring",
+      "enquiry",
+      "inquiry",
+    ],
+    answer:
+      "Getting started is simple:\n\n1. Tell us about your business and the support you need.\n2. We'll schedule a free 15-minute consultation to understand your goals.\n3. We match you with the right talent and guide you through onboarding.\n\nYou can book a 15-minute call at talentbridging.com or email happy@talentbridging.com. Would you like our team to reach out?",
+    followUps: [
+      "How much does it cost?",
+      "What services do you offer?",
+      HUMAN_CHIP,
+    ],
+  },
+  {
+    id: "talent",
+    label: "Where is your talent from?",
+    phrases: [
+      "where is your talent",
+      "where are your",
+      "where do you hire",
+      "where are you located",
+      "data security",
+      "data privacy",
+      "my data safe",
+      "is my data",
+      "keep my data",
+      "qualifications",
+      "how are your",
+      "how do you vet",
+    ],
+    keywords: [
+      "talent",
+      "qualification",
+      "qualifications",
+      "vetted",
+      "vetting",
+      "screened",
+      "screening",
+      "trained",
+      "training",
+      "experience",
+      "location",
+      "locations",
+      "country",
+      "countries",
+      "philippines",
+      "dominican",
+      "south africa",
+      "security",
+      "confidential",
+      "confidentiality",
+      "privacy",
+      "nda",
+      "background",
+    ],
+    answer:
+      "Our remote professionals come from the Philippines, the Dominican Republic, and South Africa.\n\nEvery assistant is rigorously screened, trained, and supported by our team — and all are bound by strict confidentiality agreements, so your data stays protected.",
+    followUps: [
+      "Can I customise the service?",
+      "How do I get started?",
+      HUMAN_CHIP,
+    ],
+  },
+  {
+    id: "flexibility",
+    label: "Can I customise the service?",
+    phrases: [
+      "customise the service",
+      "customize the service",
+      "customized support",
+      "customised support",
+      "tailored support",
+      "tailor my",
+      "not satisfied",
+      "not happy with",
+      "replace the assistant",
+      "long term contract",
+      "long-term contract",
+      "no contract",
+      "after hours",
+      "business hours",
+      "outside regular",
+      "time zone",
+      "time zones",
+      "part time",
+      "full time",
+      "full-time",
+      "part-time",
+    ],
+    keywords: [
+      "customize",
+      "customise",
+      "customized",
+      "customised",
+      "flexible",
+      "flexibility",
+      "scale",
+      "contract",
+      "contracts",
+      "commitment",
+      "trial",
+      "replace",
+      "replacement",
+      "unsatisfied",
+      "guarantee",
+      "hours",
+      "weekend",
+      "weekends",
+      "timezone",
+      "timezones",
+      "switch",
+    ],
+    answer:
+      "Absolutely — our support is fully customisable.\n\n• Add specialised skills or complete management as add-ons.\n• Scale your team up or down as your needs change.\n• No long-term contracts.\n• Support outside regular business hours is available on request.\n• If an assistant isn't the right fit, we'll promptly find you a replacement.",
+    followUps: [
+      "How much does it cost?",
+      "How do I get started?",
+      HUMAN_CHIP,
+    ],
+  },
+  {
+    id: "careers",
+    label: "I'm looking for remote work",
+    phrases: [
+      "looking for work",
+      "looking for a job",
+      "find a job",
+      "find work",
+      "remote job",
+      "remote work",
+      "apply for a job",
+      "join your team",
+      "talent network",
+      "submit my resume",
+      "send my resume",
+      "work from home",
+    ],
+    keywords: [
+      "job",
+      "jobs",
+      "career",
+      "careers",
+      "resume",
+      "resumes",
+      "cv",
+      "apply",
+      "application",
+      "employment",
+      "recruitment",
+    ],
+    answer:
+      "Looking for remote work? We'd love to hear from you!\n\nExplore open roles and join our Talent Network at talentbridging.com/careers — that's the fastest way to connect with our recruitment team.",
+    followUps: [
+      "What services do you offer?",
+      HUMAN_CHIP,
+    ],
+  },
+];
+
+export const CONTACT = {
+  email: "happy@talentbridging.com",
+  phone: "347-985-0102",
+  phoneHref: "tel:+13479850102",
+  website: "https://talentbridging.com",
+  careers: "https://talentbridging.com/careers/",
+  booking: "https://scheduler.zoom.us/uri-rosello/hello-i-am-an-event-card",
+};
