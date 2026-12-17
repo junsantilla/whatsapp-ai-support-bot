@@ -33,12 +33,12 @@ npm start
 1. **Landing** — A branded, responsive page with the chat as the primary focus and the real Talent Bridging palette (navy `#1C234B`, warm orange `#E76B32`, off-white `#F4F6FC`).
 2. **Chat starts** — The assistant greets the user and offers quick-reply chips for the most common questions.
 3. **Answers 5 FAQs** — Typed questions or quick replies are matched to a small knowledge set:
-   - What services do you offer? (nine service lines + AI-Ready Talent)
-   - How much does it cost? (VAs from $7.99/hr, add-ons, project quotes)
-   - How do I get started? (15-minute consultation, email, onboarding steps)
-   - Where is your talent from? (Philippines, Dominican Republic, South Africa; vetting + confidentiality)
-   - Can I customise the service? (add-ons, scaling, no long-term contracts, after-hours, replacements)
-   - Plus a friendly redirect to the Talent Network for job seekers.
+    - What services do you offer? (nine service lines + AI-Ready Talent)
+    - How much does it cost? (VAs from $7.99/hr, add-ons, project quotes)
+    - How do I get started? (15-minute consultation, email, onboarding steps)
+    - Where is your talent from? (Philippines, Dominican Republic, South Africa; vetting + confidentiality)
+    - Can I customise the service? (add-ons, scaling, no long-term contracts, after-hours, replacements)
+    - Plus a friendly redirect to the Talent Network for job seekers.
 4. **Fallback with a safety net** — An unrecognised question gets an honest "I'd rather not guess" reply with suggested topics. A second consecutive miss automatically offers a human handoff instead of looping.
 5. **Human handoff** — Asking for a human at any time (or clicking "Talk to a human") shows an inline form (name, work email, optional summary). On submit, the user gets a ticket confirmation (e.g. `TB-4821`), a "Maya joined the chat" system message, and a personal reply from the specialist. Further messages are acknowledged as added to the ticket.
 6. **Reset** — The refresh icon in the chat header restarts the conversation.
@@ -78,12 +78,14 @@ Deliberately, the bot never invents an answer when confidence is low — it offe
 ## Prioritisation (what I chose to build vs. skip)
 
 **Built (core flow):**
+
 - End-to-end chat: greeting → FAQ answers → fallback → handoff form → ticket + specialist message → reset
 - Grounded content from Talent Bridging's own site
 - Responsive, polished branded UI
 - README and run instructions
 
 **Skipped in the timebox:**
+
 - Real WhatsApp Business API / Meta Cloud API integration (out of scope for a 1–2 hour build and needs credentials)
 - Live LLM + retrieval (simulated AI is explicitly acceptable in the brief)
 - Backend persistence, CRM sync, analytics dashboard, authentication
@@ -120,18 +122,6 @@ lib/
   bot.ts                Intent matcher, human-request detection, fallback logic, ticket/time helpers
 DESIGN.md               Simplified Talent Bridging design system used for the UI
 ```
-
----
-
-## 2-minute walkthrough script (for the video)
-
-| Time | What to show / say |
-|---|---|
-| **0:00 – 0:20** | **Goal:** "This is a WhatsApp-style support bot for Talent Bridging. It answers the 5 most common questions from a small knowledge base and hands off to a human cleanly when it can't help." Show the landing page and chat. |
-| **0:20 – 0:55** | **Ask a question:** Tap "How much does it cost?" — show the typing indicator and grounded answer ($7.99/hr + add-ons). Then type "Where is your talent from?" to show free-text matching, and "Do you offer a free trial?" to show a different FAQ matched by keywords. |
-| **0:55 – 1:20** | **Fallback + handoff:** Type an unknown question (e.g. "Do you integrate with Salesforce?") — bot admits low confidence. Try another unknown question — bot escalates automatically. Or tap "Talk to a human". Fill the inline form (name, email), submit, and watch the ticket confirmation (`TB-xxxx`), system message, and Maya joining with a personalised reply. Type one more message to show it's added to the ticket. Mention the reset button. |
-| **1:20 – 1:40** | **Key decisions:** Deterministic intent matching instead of an LLM API call (works offline, predictable, no invented answers); 2-strike fallback auto-escalates; brand-led design using Talent Bridging navy/orange/Poppins/Montserrat; mobile responsive; accessible forms and focus states. |
-| **1:40 – 2:00** | **Next improvement:** Swap the matcher for an LLM + RAG over Talent Bridging's site, connect the WhatsApp Business API, and send handoff tickets to the team's real inbox/CRM with live-agent replies. |
 
 ---
 
