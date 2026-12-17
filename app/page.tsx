@@ -1,26 +1,6 @@
+import Image from "next/image";
 import SupportChat from "@/components/SupportChat";
 import { CONTACT } from "@/lib/knowledge";
-
-const FEATURES = [
-  {
-    title: "Answers in seconds",
-    description:
-      "Grounded in Talent Bridging's real services and pricing — no made-up numbers.",
-    icon: <BoltIcon />,
-  },
-  {
-    title: "A real person, not a dead end",
-    description:
-      "Ask for a human anytime, or let two missed questions hand you to a specialist automatically.",
-    icon: <HeadsetIcon />,
-  },
-  {
-    title: "A clean handoff, every time",
-    description:
-      "Your name, email, and question become a ticket summary the team can act on.",
-    icon: <TicketIcon />,
-  },
-];
 
 export default function Home() {
   return (
@@ -32,12 +12,16 @@ export default function Home() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Talent Bridging website"
-            className="focus-ring flex items-center gap-2.5 rounded-[10px]"
+            className="focus-ring flex items-center rounded-[10px]"
           >
-            <LogoMark />
-            <span className="font-display text-[18px] font-bold tracking-[-0.01em] text-navy sm:text-[19px]">
-              Talent <span className="text-accent">Bridging</span>
-            </span>
+            <Image
+              src="/logo-dark.webp"
+              alt="Talent Bridging"
+              width={443}
+              height={187}
+              priority
+              className="h-12 w-auto"
+            />
           </a>
 
           <div className="flex items-center gap-4">
@@ -131,28 +115,7 @@ export default function Home() {
             </section>
 
             {/* Supporting details */}
-            <section className="space-y-6 lg:col-start-1 lg:row-start-2">
-              <ul className="space-y-3.5">
-                {FEATURES.map((feature) => (
-                  <li key={feature.title} className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-white text-slate shadow-[0_1px_3px_rgba(28,35,75,0.08)] ring-1 ring-navy/5"
-                    >
-                      {feature.icon}
-                    </span>
-                    <div>
-                      <p className="font-display text-[14px] font-semibold leading-snug text-navy">
-                        {feature.title}
-                      </p>
-                      <p className="mt-0.5 text-[13px] leading-[1.65] text-ink">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
+            <section className="lg:col-start-1 lg:row-start-2">
               <div className="rounded-[20px] border border-line/70 bg-white p-5">
                 <p className="font-display text-[10.5px] font-semibold uppercase tracking-[1.3px] text-navy">
                   Prefer to talk directly?
@@ -190,61 +153,6 @@ export default function Home() {
         </div>
       </footer>
     </div>
-  );
-}
-
-function LogoMark() {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      className="h-9 w-9 shrink-0"
-      aria-hidden="true"
-    >
-      <rect width="40" height="40" rx="12" fill="#1C234B" />
-      <circle cx="20" cy="10.5" r="3" fill="#E76B32" />
-      <path
-        d="M8.5 24.5c0-8 23-8 23 0"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M9 26h22M14 26v5M20 23.5V31M26 26v5"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function BoltIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]" aria-hidden="true">
-      <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z" />
-    </svg>
-  );
-}
-
-function HeadsetIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]" aria-hidden="true">
-      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
-      <rect x="2.5" y="13" width="4.5" height="6" rx="2" />
-      <rect x="17" y="13" width="4.5" height="6" rx="2" />
-      <path d="M19.25 19a4 4 0 0 1-4 3H13" />
-    </svg>
-  );
-}
-
-function TicketIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]" aria-hidden="true">
-      <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z" />
-      <path d="M14 6v12" strokeDasharray="2 2.5" />
-    </svg>
   );
 }
 
